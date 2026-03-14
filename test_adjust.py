@@ -44,7 +44,7 @@ def main(inp_dir):
     local_prior_paths = fiFindByWildcard(os.path.join(local_prior_dir, '*.pt'))
 
     device = torch.device('cuda:0')
-    state_dict = torch.load('weight_lolv2_syn.pth')
+    state_dict = torch.load('weights/weight_lol.pth')
 
     model = DiT_incontext_revise()
     model.load_state_dict(state_dict['dit'], strict=True)
@@ -75,8 +75,8 @@ def main(inp_dir):
         y = to_tensor(cv2.cvtColor(cv2.imread(lr_path), cv2.COLOR_BGR2RGB)).unsqueeze(0)
         hr = to_tensor(cv2.cvtColor(cv2.imread(hr_path), cv2.COLOR_BGR2RGB)).unsqueeze(0).to(device)
 
-        global_prior = torch.load(global_path).to(device)
-        local_prior = torch.load(local_path).to(device)
+        global_prior = torch.load(global_path, map_location=device)
+        local_prior = torch.load(local_path, map_location=device)
 
         b, c, h, w = y.shape
         with torch.no_grad():
@@ -109,6 +109,6 @@ def main(inp_dir):
 
 if __name__ == "__main__":
 
-    input_dir = 'dataset/LOLv2_syn/Test'# update the input dir, which at least contains such sub-folder: low, high, global_score, local_prior
+    input_dir = 'data/LOLv1_merged/Test'
 
     main(input_dir)

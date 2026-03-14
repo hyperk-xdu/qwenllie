@@ -1,0 +1,43 @@
+# Data & weights
+data/
+weights/
+*.pth
+*.pt
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.tiff
+
+# Submodule datasets
+Generative-Perceptual-Prior-Extraction/dataset/
+
+# Experiment outputs
+experiments/
+output_*/
+test_heatmap_output/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+*.so
+
+# Build
+build/
+dist/
+*.egg
+
+# Logs & temp
+*.log
+train_output.log
+nohup.out
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
